@@ -1,0 +1,22 @@
+{
+  "name": "catdash",
+  "version": "1.0.0",
+  "description": "CatDASH - A cat-themed web dashboard with 8 interactive API integrations built with HTML, CSS, JavaScript and Tailwind CSS",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm run generate-config && concurrently \"npm run watch-css\" \"npm run serve\"",
+    "watch-css": "tailwindcss -i ./src/input.css -o ./dist/styles.css --watch",
+    "build-css": "tailwindcss -i ./src/input.css -o ./dist/styles.css --minify",
+    "serve": "live-server dist --port=3000",
+    "build": "npm run generate-config && npm run build-css",
+    "generate-config": "node generate-config.js"
+  },
+  "keywords": ["html", "css", "javascript", "tailwindcss", "dashboard", "api", "cats", "catdash"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "live-server": "^1.2.2",
+    "concurrently": "^8.2.0"
+  }
+}

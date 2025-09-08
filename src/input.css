@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS styles */
+/* You can add custom styles here that complement Tailwind CSS */
+
+/* Custom animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom components using regular CSS instead of @apply directive */
+.btn-custom {
+    background-image: linear-gradient(to right, #3b82f6, #9333ea);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-custom:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Text shadow utility */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Bright yellow text shadow for h1 */
+.text-shadow-yellow {
+    text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 30px #ffff00, 2px 2px 0px #000000;
+}
+
+/* Make h2 elements pop with gradient text and glow */
+.h2-pop {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease infinite;
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.h2-pop:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 0 40px rgba(78, 205, 196, 0.6);
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Heavy black shadow utility - EXTRA HEAVY */
+.shadow-heavy {
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.95),
+                0 15px 25px -8px rgba(0, 0, 0, 0.8),
+                0 8px 15px -3px rgba(0, 0, 0, 0.7);
+}
+
+.shadow-heavy-hover:hover {
+    box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 1),
+                0 25px 40px -8px rgba(0, 0, 0, 0.9),
+                0 15px 25px -3px rgba(0, 0, 0, 0.8);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+/* Button shadow utility */
+.btn-shadow {
+    box-shadow: 0 8px 20px -5px rgba(46, 16, 101, 0.6),
+                0 4px 12px -3px rgba(46, 16, 101, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-shadow:hover {
+    box-shadow: 0 12px 30px -5px rgba(46, 16, 101, 0.8),
+                0 8px 18px -3px rgba(46, 16, 101, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-shadow:active {
+    box-shadow: 0 4px 12px -5px rgba(46, 16, 101, 0.6),
+                0 2px 6px -3px rgba(46, 16, 101, 0.4),
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translateY(1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #f3f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    border-radius: 0.25rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #4b5563;
+}
+
+/* Chat message styles */
+.message, .messageP {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+.message.user {
+    background-color: #3b82f6;
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+.message.bot, .messageP {
+    background-color: #e5e7eb;
+    color: #374151;
+    margin-right: auto;
+    text-align: left;
+}
+
+/* Typing indicator animation */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #9ca3af;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
